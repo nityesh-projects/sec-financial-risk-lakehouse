@@ -38,6 +38,10 @@ A Databricks job runs the three notebooks in order. Each step starts only if the
 
 **Built with:** Databricks Free Edition, PySpark, Delta Lake, Unity Catalog, Databricks Jobs, Databricks dashboards
 
+## Anomaly model
+
+04_model trains an Isolation Forest on the eight ratios and tracks it in MLflow. Of its 111 most unusual companies, 62 (55.9%) were also flagged by the M-Score, compared with 10.8% expected by chance. This measures agreement, not accuracy.
+
 ## Key decisions
 
 - **Different tags for the same item.** Companies report items such as revenue under different accounting tags. Mapping the alternatives, together with the debt rule below, raised coverage from 228 to 1,024 companies.
@@ -65,9 +69,7 @@ The dashboard was built in the Databricks interface and is not included in this 
 ## Next steps
 
 - Add more quarters, and load only new data instead of reloading everything
-- Turn the duplicate and row-count checks into automated tests that stop the job
-- Train a model on later amended filings (10-K/A) and compare it with the M-Score
-
+- Test the model and the M-Score against later amended filings (10-K/A)
 ## Reference
 
 Beneish, M. D. (1999). The Detection of Earnings Manipulation. *Financial Analysts Journal*, 55(5), 24-36.
